@@ -1,0 +1,521 @@
+:root {
+    --background: #120c12;
+    --background-light: #1d1119;
+    --card: rgba(255, 255, 255, 0.055);
+    --card-hover: rgba(255, 255, 255, 0.10);
+    --text: #f8eee9;
+    --muted: #c8adae;
+    --pink: #e9a9b8;
+    --pink-light: #f6cbd4;
+    --gold: #d8b77a;
+    --border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 0%, #38202e 0%, transparent 38%),
+        var(--background);
+    color: var(--text);
+    font-family: "Montserrat", sans-serif;
+    overflow-x: hidden;
+}
+
+/* ---------------- SNOW ---------------- */
+
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: .35;
+    background-image:
+        radial-gradient(2px 2px at 20% 20%, white, transparent),
+        radial-gradient(2px 2px at 40% 70%, white, transparent),
+        radial-gradient(1px 1px at 70% 30%, white, transparent),
+        radial-gradient(2px 2px at 90% 80%, white, transparent),
+        radial-gradient(1px 1px at 10% 90%, white, transparent);
+    background-size: 240px 240px;
+    animation: snow 18s linear infinite;
+}
+
+@keyframes snow {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 80px 240px;
+    }
+}
+
+/* ---------------- HERO ---------------- */
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: fadeUp 1.2s ease;
+}
+
+.eyebrow {
+    letter-spacing: 5px;
+    font-size: 11px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(70px, 12vw, 150px);
+    font-weight: 500;
+    line-height: .78;
+    letter-spacing: -4px;
+}
+
+h1 span {
+    color: var(--pink-light);
+    font-style: italic;
+}
+
+.intro {
+    margin-top: 45px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+.heart {
+    color: var(--pink);
+    font-size: 50px;
+    margin: 35px 0 15px;
+    animation: heartbeat 2s infinite;
+}
+
+.opening {
+    color: #9f858b;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* ---------------- CALENDAR ---------------- */
+
+.calendar-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 20px 120px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.section-title span {
+    color: var(--gold);
+}
+
+.section-title h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 48px;
+    font-weight: 500;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin: 10px 0 50px;
+    font-size: 13px;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.day {
+    position: relative;
+    min-height: 190px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    padding: 25px;
+    cursor: pointer;
+    transition: .35s ease;
+    overflow: hidden;
+}
+
+.day::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--pink);
+    opacity: 0;
+    filter: blur(50px);
+    right: -40px;
+    bottom: -40px;
+    transition: .4s;
+}
+
+.day:hover {
+    transform: translateY(-7px);
+    background: var(--card-hover);
+    border-color: rgba(233, 169, 184, .35);
+}
+
+.day:hover::before {
+    opacity: .25;
+}
+
+.day-number {
+    font-family: "Cormorant Garamond", serif;
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.day-icon {
+    font-size: 30px;
+    margin: 18px 0 12px;
+}
+
+.day-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+}
+
+.day-locked {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.day-locked:hover {
+    transform: none;
+    background: var(--card);
+}
+
+.lock {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    font-size: 15px;
+}
+
+/* Centrer le jour 25 sur toute la largeur en bas */
+.day-bonus {
+    grid-column: 1 / -1; /* Occupe toute la largeur de la grille */
+    justify-self: center;
+    width: 100%;
+    max-width: 280px; /* Largeur d'une case normale */
+    background: linear-gradient(135deg, rgba(230, 197, 148, 0.2), rgba(177, 18, 63, 0.3));
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 25px rgba(230, 197, 148, 0.3);
+}
+
+.day-bonus:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 0 35px rgba(230, 197, 148, 0.5);
+}
+
+/* ---------------- QUOTE ---------------- */
+
+.quote-section {
+    padding: 100px 20px;
+    background: rgba(255,255,255,.018);
+}
+
+.quote {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+.quote span {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    color: var(--pink);
+    font-size: 70px;
+    height: 40px;
+}
+
+.quote p {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 32px;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+.quote small {
+    display: block;
+    margin-top: 20px;
+    color: var(--gold);
+}
+
+/* ---------------- MODAL ---------------- */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn .3s ease;
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 3, 5, .85);
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    position: relative;
+    width: min(650px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 55px;
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at top right, rgba(233,169,184,.10), transparent 40%),
+        #1d121b;
+    border: 1px solid var(--border);
+    text-align: center;
+    z-index: 2;
+    animation: modalIn .45s ease;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 35px;
+    cursor: pointer;
+}
+
+.modal-day {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.modal-content h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 42px;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.poem {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    line-height: 1.7;
+    font-style: italic;
+    color: #f2dedf;
+}
+
+.message {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.reason {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    color: var(--pink-light);
+    line-height: 1.5;
+}
+
+.song {
+    margin-top: 25px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+}
+
+.song strong {
+    display: block;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+.memory-photo {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.riddle {
+    padding: 25px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.04);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    line-height: 1.5;
+}
+
+.gift {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.final-letter {
+    text-align: left;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 21px;
+    line-height: 1.8;
+    color: #f1dfe0;
+}
+
+.final-letter p {
+    margin-bottom: 20px;
+}
+
+.final-signature {
+    text-align: right;
+    color: var(--pink);
+    font-style: italic;
+}
+
+/* ---------------- FOOTER ---------------- */
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    color: #806c72;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(.9) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media (max-width: 800px) {
+
+    .calendar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+
+    h1 {
+        font-size: 75px;
+    }
+
+    .modal-content {
+        padding: 45px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .calendar {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .day {
+        min-height: 160px;
+        padding: 18px;
+    }
+
+    .day-title {
+        font-size: 19px;
+    }
+
+    .day-icon {
+        font-size: 24px;
+    }
+
+    .section-title h2 {
+        font-size: 38px;
+    }
+
+    .quote p {
+        font-size: 25px;
+    }
+}
